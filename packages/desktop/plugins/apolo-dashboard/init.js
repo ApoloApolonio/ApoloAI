@@ -225,7 +225,7 @@ function dashboard(view, props, state, changed, Server) {
                             ui.text("Seu ambiente de desenvolvimento", { size: 11, color: "text-muted" }),
                         ]),
                         ui.col({ align: "end", gap: 3 }, [
-                            ui.text("Custo no período", { size: 10, color: "text-faint" }),
+                            ui.text("Custo estimado", { size: 10, color: "text-faint" }),
                             ui.text(loading ? "..." : costLabel, { size: 16, weight: "semibold", color: "text-chrome", tabular: true }),
                         ]),
                     ]),
