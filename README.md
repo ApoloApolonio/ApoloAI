@@ -1,116 +1,57 @@
-<p align="center">
-  <a href="https://opencode.ai">
-    <picture>
-      <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset=".github/assets/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src=".github/assets/logo-ornate-light.svg" alt="OpenCode logo">
-    </picture>
-  </a>
-</p>
-<p align="center">The open source AI coding agent.</p>
-<p align="center">
-  <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/@opencode/cli"><img alt="npm" src="https://img.shields.io/npm/v/@opencode/cli?style=flat-square" /></a>
-  <a href="https://github.com/anomalyco/opencode/actions/workflows/release.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/anomalyco/opencode/release.yml?style=flat-square&branch=dev" /></a>
-</p>
+# ApoloAI
 
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
-</p>
+An independent AI-powered desktop IDE for Windows 10/11, built as a fork of [OpenCode](https://github.com/anomalyco/opencode).
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+ApoloAI keeps the upstream agent runtime, model/provider integrations, and MCP foundation while adding a distinct product identity and carefully separated product features.
 
----
+> **Project relationship:** ApoloAI is not built by, affiliated with, or endorsed by the OpenCode team. It is an independent project based on the OpenCode open-source codebase. OpenCode's original license and notices are retained in this repository.
 
-### Installation
+## Current status
 
-```bash
-# YOLO
-curl -fsSL https://opencode.ai/v2/install | bash
+**Stage 0 — foundation and identity**
 
-# Package managers
-npm i -g @opencode/cli@latest      # or bun/pnpm/yarn
-brew install anomalyco/tap/opencode-v2 # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-beta              # Arch Linux (Latest from AUR)
-mise use -g opencode               # Any OS
-nix run github:anomalyco/opencode  # Nix
+- [x] Fork/bootstrap workflow documented.
+- [x] ApoloAI — Monochrome Cosmic theme plugin added under `packages/desktop/plugins/apoloai-brand/`.
+- [x] Product architecture and upstream maintenance strategy documented.
+- [ ] Native app name, icon, executable and installer branding.
+- [ ] ApoloAI-specific model management experience.
+- [ ] ApoloAI-specific agent presets and workflows.
+- [ ] Packaging, signing, update feed and release pipeline.
+
+## Development
+
+The desktop app lives in `packages/desktop` and uses the Rune native runtime. Create a GitHub fork first, then run the starter bootstrap script and connect your fork as `origin`; the bootstrap guide is in the top-level Starter README. From the repository root, install dependencies:
+
+```powershell
+bun install
 ```
 
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
+Start the backend in one PowerShell 7 terminal:
 
-### Desktop App (BETA)
-
-OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://opencode.ai/download).
-
-| Platform              | Download                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
-| Linux                 | `.deb`, `.rpm`, or `.AppImage`     |
-
-```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
+```powershell
+bun dev serve --port 4096
 ```
 
-To build OpenCode (Rune) from source or try `dev` desktop builds, see [`packages/desktop`](./packages/desktop).
+In a second PowerShell 7 terminal, launch the desktop:
 
-#### Installation Directory
+```powershell
+.\scripts\dev-apoloai.ps1
+```
 
-The install script installs OpenCode to `$HOME/.opencode/bin`.
+For upstream desktop guardrails:
 
-### Agents
+```powershell
+cd packages\desktop
+pwsh scripts/guardrails.ps1
+```
 
-OpenCode includes two built-in agents you can switch between with the `Tab` key.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/UPSTREAM.md`](docs/UPSTREAM.md), and [`BRAND_GUIDE.md`](BRAND_GUIDE.md).
 
-- **build** - Default, full-access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
+## Upstream
 
-Also included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
+- Source project: https://github.com/anomalyco/opencode
+- Upstream remote name: `upstream`
+- Upstream development branch: `dev`
+- ApoloAI working branch: `apoloai/main`
 
-Learn more about [agents](https://opencode.ai/docs/agents).
-
-### Documentation
-
-For more info on how to configure OpenCode, [**head over to our docs**](https://opencode.ai/docs).
-
-### Contributing
-
-If you're interested in contributing to OpenCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
-
-### Building on OpenCode
-
-If you are working on a project that's related to OpenCode and is using "opencode" as part of its name, for example "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
-
----
-
-**Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+The original OpenCode `LICENSE` file must remain in the repository. Do not remove third-party notices.

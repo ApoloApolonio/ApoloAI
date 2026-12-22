@@ -1,0 +1,7 @@
+#:schema ../plugin.schema.json
+id = "apoloai-brand"
+name = "ApoloAI Brand"
+version = "0.2.0"
+contract = "1.15"
+description = "ApoloAI Monochrome Cosmic visual identity and grayscale desktop theme"
+entry = "init.js"

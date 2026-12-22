@@ -1,0 +1,4 @@
+upstream_repository=https://github.com/anomalyco/opencode.git
+upstream_branch=dev
+upstream_commit=11c56528996f4b74705e9bcaf8dae9c6f9f32a80
+apoloai_branch=apoloai/main
